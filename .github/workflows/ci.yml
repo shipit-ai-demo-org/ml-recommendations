@@ -1,0 +1,18 @@
+name: CI
+on: [push, workflow_dispatch]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax-check packages
+        run: python3 -m py_compile models/*.py serving/*.py
+      - name: Verify project layout
+        run: |
+          test -f pyproject.toml
+          test -f models/train.py
+          test -f serving/api.py
+          echo "Layout OK"
+      - name: Training smoke placeholder
+        run: echo "Training smoke test runs nightly on the GPU runner pool"
