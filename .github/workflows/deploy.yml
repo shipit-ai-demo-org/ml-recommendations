@@ -1,0 +1,17 @@
+name: Deploy Model
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package model artifact
+        run: echo "Packaging delivery-window champion candidate"
+      - name: Upload model artifact
+        run: echo "upload model artifact -> s3://cargocloud-models/delivery-window/latest"
+      - name: Notify serving fleet
+        run: echo "Rolling restart signal sent to prediction serving fleet"
